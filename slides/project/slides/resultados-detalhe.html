@@ -1,0 +1,21 @@
+<section id="resultados-detalhe">
+<p class="kicker">Resultados do treinamento&nbsp;</p>
+<h2>Onde cada modelo erra</h2>
+<div class="row">
+<img class="fig rise" src="/_blob/618156f51b6252468fc0ea6242d7f2bd" alt="Janelas classificadas incorretamente, de 60, em cada registro de teste, para os modelos A, B e C" style="width:810px;height:630px">
+<div class="col">
+<table class="rise d1">
+<tr><th>Acurácia por rodada</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>Rodada 1</td><td>51,7%</td><td><b>72,9%</b></td><td>71,7%</td></tr>
+<tr><td>Rodada 2</td><td>64,6%</td><td><b>75,8%</b></td><td>72,9%</td></tr>
+<tr><td>Rodada 3</td><td>74,2%</td><td>81,7%</td><td><b>82,9%</b></td></tr>
+</table>
+<div class="card rise d2">
+<p class="small"><b>B à frente de A nas três rodadas.</b> Dos 90 danos que B não detectou, 86 são de F1; em F1/SV3, os três modelos acertam as 60 janelas.</p>
+<p class="small"><b>Alarmes falsos de B</b> concentram-se nas saudáveis R1 e R3.</p>
+<p class="small"><b>Exploratório:</b> com só 3 características espectrais (frações em B2 e B3 e entropia), B chega a 82,9%.</p>
+</div>
+</div>
+</div>
+<aside>Detalhando os resultados: o modelo espectral superou o temporal nas três rodadas de teste, e o combinado só passou à frente na terceira. O gráfico mostra os erros em cada registro: os danos que o modelo B deixa passar estão quase todos em F1, enquanto F1 com severidade 3 é acertado por todos. Os alarmes falsos aparecem principalmente nas repetições saudáveis R1 e R3. Num teste exploratório, com apenas três características espectrais, o modelo B chegou a 82,9%, mas essas características foram escolhidas olhando os mesmos dados, então o resultado é só indicativo.</aside>
+</section>

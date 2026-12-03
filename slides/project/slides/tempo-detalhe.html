@@ -1,0 +1,27 @@
+<section id="tempo-detalhe">
+<p class="kicker">Análise no tempo&nbsp;</p>
+<h2>As 7 características nas 720 janelas</h2>
+<div class="row">
+<img class="fig rise" src="/_blob/0df6f12af78b9f298c7663a0e515fa31" alt="Boxplots das sete características temporais por condição, saudável e danificada" style="width:870px;height:373px">
+<div class="col">
+<table class="rise d1">
+<tr><th>Média por janela</th><th class="saud">Saud.</th><th class="danif">Danif.</th></tr>
+<tr><td>RMS (m/s²)</td><td>0,273</td><td>0,305</td></tr>
+<tr><td>Pico absoluto (m/s²)</td><td>1,008</td><td>1,107</td></tr>
+<tr><td>Pico a pico (m/s²)</td><td>1,886</td><td>2,109</td></tr>
+<tr><td>Fator de crista</td><td>3,708</td><td>3,755</td></tr>
+</table>
+</div>
+</div>
+<div class="row" style="gap:28px;flex:0 0 auto">
+<div class="card col rise d2">
+<h3>Medidas redundantes</h3>
+<p class="small">RMS = desvio padrão (r = 1,00) · potência = RMS² (r = 0,99) · pico absoluto ≈ pico a pico (r = 0,99)</p>
+</div>
+<div class="card col rise d3">
+<h3>O que não separa</h3>
+<p class="small">Média ≈ −0,0015 m/s² nas duas condições; fator de crista quase igual na média (r = −0,52 com o RMS: informação diferente)</p>
+</div>
+</div>
+<aside>Este é o detalhe da análise no tempo. Os boxplots mostram as sete características nas 720 janelas: as danificadas têm valores médios um pouco maiores de RMS e de picos, cerca de 10 a 12%, mas com muita sobreposição e uma dispersão bem maior. Várias medidas dizem a mesma coisa: RMS e desvio padrão são iguais porque a média é praticamente zero, a potência é o RMS ao quadrado, e os dois picos andam juntos. A média não separa as condições, e o fator de crista quase não muda na média, mas carrega uma informação diferente da intensidade.</aside>
+</section>

@@ -1,0 +1,11 @@
+Código da apresentação "Vibração de drones: hélices saudáveis × danificadas"
+
+apresentacao.html  -> abre todos os slides no navegador (sem precisar de nada instalado).
+                      As notas de fala de cada slide estão no <aside> de cada <section> (ocultas na visualização).
+project/deck.json  -> título, ordem dos slides e fontes (Space Grotesk e Inter, do Google Fonts).
+project/deck.css   -> cores, fontes e estilos compartilhados por todos os slides.
+project/slides/    -> um arquivo HTML por slide (o id do slide é o nome do arquivo).
+figuras/           -> imagens usadas nos slides (geradas pelo notebook).
+
+Nos arquivos de project/slides, as imagens aparecem como /_blob/<id> (endereço interno da apresentação no Claude);
+em apresentacao.html elas já foram trocadas pelos arquivos da pasta figuras/.

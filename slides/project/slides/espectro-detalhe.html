@@ -1,0 +1,27 @@
+<section id="espectro-detalhe">
+<p class="kicker">Análise na frequência ·</p>
+<h2>Bandas, resolução e amostragem</h2>
+<div class="row" style="align-items:center">
+<img class="fig rise" src="/_blob/4174b1e40cbd87556f1d94556016e202" alt="Potência média por janela nas bandas B1 a B4, saudável e danificada" style="width:480px;height:360px">
+<div class="col">
+<table class="rise d1">
+<tr><th>Potência ((m/s²)²)</th><th class="saud">Saud.</th><th class="danif">Danif.</th><th>Variação</th></tr>
+<tr><td>B1 · 5–200 Hz</td><td>0,035</td><td>0,047</td><td>+35%</td></tr>
+<tr><td>B2 · 200–335 Hz</td><td>0,010</td><td>0,008</td><td>−25%</td></tr>
+<tr><td>B3 · 335–600 Hz</td><td>0,028</td><td>0,048</td><td><b>+70%</b></td></tr>
+<tr><td>B4 · 600–5 000 Hz</td><td>0,0037</td><td>0,0043</td><td>+18%</td></tr>
+</table>
+</div>
+</div>
+<div class="row" style="gap:28px;flex:0 0 auto">
+<div class="card col rise d2">
+<h3>Resolução: Δf = fs / N</h3>
+<p class="small">0,1 s → Δf = 10 Hz: o pico vira um platô entre 130 e 140 Hz. 2 s → Δf = 0,5 Hz: separa picos em 134 e 136 Hz. Usamos 1 s.</p>
+</div>
+<div class="card col rise d3">
+<h3>Aliasing: 10 kHz → 200 Hz</h3>
+<p class="small">Nyquist cai para 100 Hz: o pico de 134 Hz reaparece em 66 Hz. Com filtro antialiasing, o pico falso desaparece.</p>
+</div>
+</div>
+<aside>No detalhe da frequência: a potência por banda mostra que, nas danificadas, a energia cresce 35% na banda B1 e 70% na B3, e cai 25% na B2. Também estudamos a escolha do trecho: com 0,1 segundo, a resolução é de 10 hertz e o pico vira um platô; com 2 segundos, conseguimos separar picos a 1,5 hertz de distância. Usamos janelas de 1 segundo. E, ao reduzir a taxa para 200 hertz, o pico de 134 hertz passa do limite de Nyquist e reaparece em 66 hertz, o aliasing; com o filtro antialiasing, esse pico falso desaparece.</aside>
+</section>

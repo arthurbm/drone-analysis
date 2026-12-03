@@ -1,0 +1,13 @@
+<section id="resultados">
+<p class="kicker">Métricas · 720 janelas de teste · positivo = danificada</p>
+<h2>O modelo espectral acerta mais</h2>
+<table class="rise">
+<tr><th>Modelo</th><th>Acurácia</th><th>Precisão</th><th>Recall</th><th>F1-score</th></tr>
+<tr><td>A · Tempo</td><td>0,635</td><td>0,806</td><td>0,676</td><td>0,735</td></tr>
+<tr class="best"><td>B · Frequência</td><td>0,768</td><td>0,854</td><td>0,833</td><td>0,843</td></tr>
+<tr><td>C · Combinado</td><td>0,758</td><td>0,832</td><td>0,850</td><td>0,841</td></tr>
+<tr class="ref"><td>Referência: sempre “danificada”</td><td>0,750</td><td>0,750</td><td>1,000</td><td>0,857</td></tr>
+</table>
+<img class="fig rise d1" src="/_blob/895055690754b7fab136180727c90410" alt="Matrizes de confusão dos modelos A, B e C: linhas condição real, colunas condição prevista" style="width:960px;height:320px;align-self:center">
+<aside>Estes são os resultados nas 720 janelas de teste, com a hélice danificada como classe positiva. O modelo espectral, B, teve a maior acurácia, 76,8%, contra 63,5% do temporal, além da maior precisão e do maior F1. Atenção à última linha: prever sempre "danificada" já daria 75% de acurácia, porque três quartos das janelas são danificadas. A diferença é que B reconhece 103 das 180 janelas saudáveis, como mostram as matrizes de confusão, enquanto a referência não reconhece nenhuma.</aside>
+</section>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Vibração de drones: hélices saudáveis × danificadas</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root {
+  --ink: #16212B;
+  --paper: #F4F1EA;
+  --panel: #FFFFFF;
+  --muted: #5B6670;
+  --blue: #2F6DB5;
+  --orange: #C8641E;
+  --accent: #E8893A;
+  --line: #D9D3C7;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.dark { background: var(--ink); color: var(--paper); }
+
+h1 { font-family: 'Space Grotesk', sans-serif; font-size: 96px; line-height: 1.05; font-weight: 700; margin: 0; }
+h2 { font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.1; font-weight: 700; margin: 0; }
+h3 { font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.2; font-weight: 700; margin: 0; }
+p, li { font-size: 30px; line-height: 1.4; margin: 0; }
+
+.kicker { font-size: 24px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: var(--orange); }
+.dark .kicker { color: var(--accent); }
+.lead { font-size: 36px; line-height: 1.35; color: var(--muted); max-width: 1400px; }
+.dark .lead { color: #C9CED3; }
+.small { font-size: 24px; line-height: 1.4; color: var(--muted); }
+.dark .small { color: #AEB5BC; }
+
+.row { display: flex; gap: 56px; align-items: flex-start; flex: 1; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+
+.card { background: var(--panel); border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; border: 2px solid var(--line); }
+.card.hl { border-color: var(--orange); }
+.dark .card { background: #22303C; border-color: #34434F; }
+
+.fig { background: var(--panel); border-radius: 12px; object-fit: contain; border: 2px solid var(--line); }
+
+.num { font-family: 'Space Grotesk', sans-serif; font-size: 80px; line-height: 1; font-weight: 700; color: var(--orange); }
+.num.blue { color: var(--blue); }
+.dark .num { color: var(--accent); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.saud { color: var(--blue); font-weight: 700; }
+.danif { color: var(--orange); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; }
+th { font-family: 'Space Grotesk', sans-serif; font-size: 26px; text-align: left; padding: 10px 16px; border-bottom: 3px solid var(--ink); }
+td { font-size: 26px; padding: 10px 16px; border-bottom: 2px solid var(--line); }
+tr.best td { background: #FBE9DA; font-weight: 700; }
+tr.ref td { color: var(--muted); }
+
+.names { display: flex; gap: 48px; }
+.names p { font-size: 28px; color: #C9CED3; }
+
+.rise { animation: rise 0.6s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+body { margin:0; background:#555; }
+.frame { width:960px; height:540px; margin:24px auto; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.4); }
+.slide { width:1920px; height:1080px; transform:scale(.5); transform-origin:0 0; }
+.slide > section { width:1920px; height:1080px; box-sizing:border-box; }
+section aside { display:none; }
+@media print { body { background:#fff; } .frame { margin:0; box-shadow:none; page-break-after:always; } }
+</style></head><body>
+<div class="frame"><div class="slide"><section id="cover" class="dark" style="justify-content:center;gap:48px">
+<p class="kicker">CIN0020 · Sinais e Sistemas · 2026.2</p>
+<h1 class="rise">Uma hélice danificada vibra diferente?</h1>
+<p class="lead rise d1">Análise da vibração de drones no tempo e na frequência e classificação da condição das hélices (dataset DronePropB)</p>
+<div class="names rise d2">
+<p>Ana Maria Cunha</p>
+<p>Arthur Brito</p>
+<p>Mateus Ferreira Borges</p>
+</div>
+<aside>Olá! Somos Ana Maria, Arthur e Mateus. Neste projeto investigamos se a vibração de um drone revela que uma hélice está danificada, analisando sinais reais de aceleração no tempo e na frequência e usando essas medidas para classificar a condição da hélice.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="objetivo">
+<p class="kicker">Objetivo e motivação</p>
+<h2>Danos na hélice mudam a vibração, mas como?</h2>
+<div class="row">
+<div class="card col rise">
+<h3>Motivação</h3>
+<p>Desgaste ou danos nas hélices podem alterar a <b>intensidade</b> e a <b>composição em frequência</b> da vibração medida por acelerômetros.</p>
+</div>
+<div class="card col rise d1">
+<h3>Objetivo</h3>
+<p>Extrair características no <b>tempo</b> e na <b>frequência</b> de sinais reais, comparar hélices saudáveis e danificadas e testar se elas permitem <b>classificar</b> a condição da hélice.</p>
+</div>
+<div class="card hl col rise d2">
+<h3>Pergunta-guia</h3>
+<p>O espectro ajuda a reconhecer o dano quando a intensidade da vibração não muda?</p>
+</div>
+</div>
+<aside>Motores e hélices geram vibração. Um dano na hélice pode mudar quanto o drone vibra e em quais frequências ele vibra. Nosso objetivo foi medir isso nos dois domínios, comparar hélices saudáveis e danificadas e verificar se essas medidas bastam para classificar a hélice. A pergunta que guiou o trabalho: o espectro ajuda quando a intensidade não muda?</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="dados">
+<p class="kicker">Dados usados</p>
+<h2>DronePropB: ensaios em solo, 12 registros comparáveis</h2>
+<div class="row">
+<div class="col" style="flex:1.25">
+<ul style="display:flex;flex-direction:column;gap:18px;padding-left:36px;margin:0">
+<li>111 arquivos <b>.mat</b>: piezo (1 eixo, 10 kHz) e IMU (3 eixos, 1 kHz)</li>
+<li>Recorte: mesma velocidade e mesmo canal, <b>SP3 / C1</b></li>
+<li><span class="saud">3 saudáveis</span> (F0, repetições R1–R3) e <span class="danif">9 danificados</span> (falhas F1–F3 × severidades SV1–SV3)</li>
+<li>Sinal do piezo sem tratamento, 60 s por registro, em janelas de 1 s</li>
+<li>C1 escolhido porque os saudáveis de C1 e C2 são a mesma gravação (verificado por hash)</li>
+</ul>
+</div>
+<div class="grid2 col">
+<div class="card rise"><p class="num">12</p><p class="small">registros</p></div>
+<div class="card rise d1"><p class="num">720</p><p class="small">janelas: <span class="saud">180</span> / <span class="danif">540</span></p></div>
+<div class="card rise d2"><p class="num">10 kHz</p><p class="small">amostragem do piezo</p></div>
+<div class="card rise d3"><p class="num">1 s</p><p class="small">janela → Δf = 1 Hz</p></div>
+</div>
+</div>
+<aside>Usamos o DronePropB, com ensaios em solo. Cada arquivo traz um acelerômetro piezoelétrico a 10 kHz e a IMU do drone a 1 kHz. Para comparar de forma justa, fixamos a mesma velocidade e o mesmo canal, SP3 e C1: são 3 registros saudáveis e 9 danificados, com três tipos de falha em três severidades. Cada registro de 60 segundos foi cortado em janelas de 1 segundo, totalizando 720 janelas.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="tempo">
+<p class="kicker">Análise no tempo</p>
+<h2>O dano nem sempre aumenta a vibração</h2>
+<div class="row">
+<img class="fig rise" src="figuras/tempo.png" alt="Aceleração do piezo no tempo: hélice saudável F0/R1 e danificada F1/SV3, registro de 60 s e zoom de 50 ms" style="width:1000px;height:500px">
+<div class="col">
+<p class="small">7 características por janela: média, RMS, potência média, desvio padrão, pico absoluto, pico a pico e fator de crista</p>
+<div class="card rise d1">
+<h3>RMS mediano (m/s²)</h3>
+<p><span class="saud">F0 0,28</span> · <span class="danif">F1 0,46</span> · F2 0,25 · F3 0,20</p>
+</div>
+<div class="card rise d2">
+<p>Média das danificadas: RMS só <b>+12%</b>, com grande sobreposição</p>
+</div>
+<p class="small">μ ≈ 0 no piezo: RMS = desvio padrão e potência = RMS²</p>
+</div>
+</div>
+<aside>No tempo, o exemplo da esquerda sugere que a hélice danificada vibra mais. Mas, calculando as sete características em todas as janelas, isso só se confirma no grupo F1, com RMS mediano de 0,46 contra 0,28 das saudáveis. Em F2 e F3, o RMS é igual ou até menor. Juntando todas as danificadas, o RMS sobe só 12%, com muita sobreposição. Como a média do piezo é praticamente zero, RMS e desvio padrão coincidem, e a potência média é o RMS ao quadrado.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="tempo-detalhe">
+<p class="kicker">Análise no tempo&nbsp;</p>
+<h2>As 7 características nas 720 janelas</h2>
+<div class="row">
+<img class="fig rise" src="figuras/tempo_box.png" alt="Boxplots das sete características temporais por condição, saudável e danificada" style="width:870px;height:373px">
+<div class="col">
+<table class="rise d1">
+<tr><th>Média por janela</th><th class="saud">Saud.</th><th class="danif">Danif.</th></tr>
+<tr><td>RMS (m/s²)</td><td>0,273</td><td>0,305</td></tr>
+<tr><td>Pico absoluto (m/s²)</td><td>1,008</td><td>1,107</td></tr>
+<tr><td>Pico a pico (m/s²)</td><td>1,886</td><td>2,109</td></tr>
+<tr><td>Fator de crista</td><td>3,708</td><td>3,755</td></tr>
+</table>
+</div>
+</div>
+<div class="row" style="gap:28px;flex:0 0 auto">
+<div class="card col rise d2">
+<h3>Medidas redundantes</h3>
+<p class="small">RMS = desvio padrão (r = 1,00) · potência = RMS² (r = 0,99) · pico absoluto ≈ pico a pico (r = 0,99)</p>
+</div>
+<div class="card col rise d3">
+<h3>O que não separa</h3>
+<p class="small">Média ≈ −0,0015 m/s² nas duas condições; fator de crista quase igual na média (r = −0,52 com o RMS: informação diferente)</p>
+</div>
+</div>
+<aside>Este é o detalhe da análise no tempo. Os boxplots mostram as sete características nas 720 janelas: as danificadas têm valores médios um pouco maiores de RMS e de picos, cerca de 10 a 12%, mas com muita sobreposição e uma dispersão bem maior. Várias medidas dizem a mesma coisa: RMS e desvio padrão são iguais porque a média é praticamente zero, a potência é o RMS ao quadrado, e os dois picos andam juntos. A média não separa as condições, e o fator de crista quase não muda na média, mas carrega uma informação diferente da intensidade.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="espectro">
+<p class="kicker">Análise na frequência</p>
+<h2>O dano desloca a potência entre as bandas</h2>
+<div class="row">
+<img class="fig rise" src="figuras/espectros.png" alt="Espectros médios de magnitude por condição, escalas linear e logarítmica, de 0 a 1100 Hz" style="width:960px;height:560px">
+<div class="col">
+<p class="small">FFT de cada janela: média removida, janela de Hann, Δf = 1 Hz; potência por Parseval</p>
+<p>Picos principais em <b>≈ 133, 266 e 400 Hz</b></p>
+<table class="rise d1">
+<tr><th>Fração da potência</th><th class="saud">Saud.</th><th class="danif">Danif.</th></tr>
+<tr><td>B2 · 200–335 Hz</td><td>13,8%</td><td>8,5%</td></tr>
+<tr><td>B3 · 335–600 Hz</td><td>38,0%</td><td>50,7%</td></tr>
+</table>
+<p class="small">Também extraídos: frequência dominante, magnitude do pico, centroide, entropia e potência em B1–B4</p>
+</div>
+</div>
+<aside>Na frequência, calculamos a FFT de cada janela, com janela de Hann e resolução de 1 hertz. Os espectros têm picos principais perto de 133, 266 e 400 hertz. A diferença mais clara entre as condições está em como a potência se distribui: nas danificadas, a banda de 335 a 600 hertz passa de 38 para 51% da potência, enquanto a banda de 200 a 335 hertz cai. Essa mudança não aparece no gráfico temporal.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="espectro-detalhe">
+<p class="kicker">Análise na frequência ·</p>
+<h2>Bandas, resolução e amostragem</h2>
+<div class="row" style="align-items:center">
+<img class="fig rise" src="figuras/bandas.png" alt="Potência média por janela nas bandas B1 a B4, saudável e danificada" style="width:480px;height:360px">
+<div class="col">
+<table class="rise d1">
+<tr><th>Potência ((m/s²)²)</th><th class="saud">Saud.</th><th class="danif">Danif.</th><th>Variação</th></tr>
+<tr><td>B1 · 5–200 Hz</td><td>0,035</td><td>0,047</td><td>+35%</td></tr>
+<tr><td>B2 · 200–335 Hz</td><td>0,010</td><td>0,008</td><td>−25%</td></tr>
+<tr><td>B3 · 335–600 Hz</td><td>0,028</td><td>0,048</td><td><b>+70%</b></td></tr>
+<tr><td>B4 · 600–5 000 Hz</td><td>0,0037</td><td>0,0043</td><td>+18%</td></tr>
+</table>
+</div>
+</div>
+<div class="row" style="gap:28px;flex:0 0 auto">
+<div class="card col rise d2">
+<h3>Resolução: Δf = fs / N</h3>
+<p class="small">0,1 s → Δf = 10 Hz: o pico vira um platô entre 130 e 140 Hz. 2 s → Δf = 0,5 Hz: separa picos em 134 e 136 Hz. Usamos 1 s.</p>
+</div>
+<div class="card col rise d3">
+<h3>Aliasing: 10 kHz → 200 Hz</h3>
+<p class="small">Nyquist cai para 100 Hz: o pico de 134 Hz reaparece em 66 Hz. Com filtro antialiasing, o pico falso desaparece.</p>
+</div>
+</div>
+<aside>No detalhe da frequência: a potência por banda mostra que, nas danificadas, a energia cresce 35% na banda B1 e 70% na B3, e cai 25% na B2. Também estudamos a escolha do trecho: com 0,1 segundo, a resolução é de 10 hertz e o pico vira um platô; com 2 segundos, conseguimos separar picos a 1,5 hertz de distância. Usamos janelas de 1 segundo. E, ao reduzir a taxa para 200 hertz, o pico de 134 hertz passa do limite de Nyquist e reaparece em 66 hertz, o aliasing; com o filtro antialiasing, esse pico falso desaparece.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="achado">
+<p class="kicker">Tempo × frequência</p>
+<h2>Mesma intensidade, espectros diferentes</h2>
+<div class="row">
+<img class="fig rise" src="figuras/comparacao.png" alt="(a) Fração da potência em 335–600 Hz contra RMS por janela, por grupo de falha; (b) frequência do pico contra tensão da bateria por registro" style="width:620px;height:648px">
+<div class="col">
+<div class="card rise d1">
+<h3>(a) O RMS separa mal as condições</h3>
+<p>AUC de 0,51, quase acaso. Com RMS parecido (0,24–0,31 m/s²), a banda B3 tem <span class="saud">36%</span> da potência nas saudáveis, <span class="danif">17% em F1</span> e <span class="danif">74% em F2</span>.</p>
+</div>
+<div class="card hl rise d2">
+<h3>(b) Cuidado na interpretação</h3>
+<p>A frequência do pico de ≈ 130 Hz acompanha a <b>tensão da bateria</b> (r = 0,992), que difere entre as condições. Por isso não atribuímos esse deslocamento ao dano.</p>
+</div>
+</div>
+</div>
+<aside>Comparando os dois domínios: o RMS sozinho praticamente não separa as condições, com AUC de 0,51. Mas, entre janelas com o mesmo RMS, a fração de potência na banda B3 muda muito: 36% nas saudáveis, 17% em F1 e 74% em F2. Um cuidado: a posição do pico perto de 130 hertz acompanha a tensão da bateria, com correlação de 0,99, e a bateria estava mais carregada nos ensaios saudáveis. Por isso não atribuímos esse deslocamento ao dano.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="modelos">
+<p class="kicker">Classificação</p>
+<h2>Três modelos, o mesmo algoritmo</h2>
+<table class="rise">
+<tr><th>Modelo</th><th>Características (por janela de 1 s)</th></tr>
+<tr><td><b>A · Tempo (7)</b></td><td>média, RMS, potência média, desvio padrão, pico absoluto, pico a pico, fator de crista</td></tr>
+<tr><td><b>B · Frequência (8)</b></td><td>frequência dominante, magnitude do pico, centroide, entropia, potência em B1, B2, B3 e B4</td></tr>
+<tr><td><b>C · Combinado (15)</b></td><td>as características de A e B juntas</td></tr>
+</table>
+<div class="row" style="gap:28px">
+<div class="card col rise d1">
+<h3>Regressão logística</h3>
+<p class="small">L2 com C = 1, solver lbfgs, 1 000 iterações, pesos balanceados entre as classes</p>
+</div>
+<div class="card col rise d2">
+<h3>Teste por registro</h3>
+<p class="small">3 rodadas: treino em 8 registros, teste em 4 novos (1 saudável + F1, F2 e F3)</p>
+</div>
+<div class="card col rise d3">
+<h3>Sem vazamento</h3>
+<p class="small">Padronização ajustada só no treino · classe positiva: <b>danificada</b></p>
+</div>
+</div>
+<aside>Para a classificação, usamos o mesmo algoritmo nos três modelos: regressão logística, que é simples e adequada para poucos registros. O modelo A recebe as sete características do tempo, o B as oito da frequência e o C as quinze juntas. O teste simula um ensaio novo: em cada uma de três rodadas, treinamos com oito registros e testamos com quatro que o modelo nunca viu. A padronização é ajustada só no treino, e a classe positiva é a hélice danificada.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="resultados">
+<p class="kicker">Métricas · 720 janelas de teste · positivo = danificada</p>
+<h2>O modelo espectral acerta mais</h2>
+<table class="rise">
+<tr><th>Modelo</th><th>Acurácia</th><th>Precisão</th><th>Recall</th><th>F1-score</th></tr>
+<tr><td>A · Tempo</td><td>0,635</td><td>0,806</td><td>0,676</td><td>0,735</td></tr>
+<tr class="best"><td>B · Frequência</td><td>0,768</td><td>0,854</td><td>0,833</td><td>0,843</td></tr>
+<tr><td>C · Combinado</td><td>0,758</td><td>0,832</td><td>0,850</td><td>0,841</td></tr>
+<tr class="ref"><td>Referência: sempre “danificada”</td><td>0,750</td><td>0,750</td><td>1,000</td><td>0,857</td></tr>
+</table>
+<img class="fig rise d1" src="figuras/matrizes.png" alt="Matrizes de confusão dos modelos A, B e C: linhas condição real, colunas condição prevista" style="width:960px;height:320px;align-self:center">
+<aside>Estes são os resultados nas 720 janelas de teste, com a hélice danificada como classe positiva. O modelo espectral, B, teve a maior acurácia, 76,8%, contra 63,5% do temporal, além da maior precisão e do maior F1. Atenção à última linha: prever sempre "danificada" já daria 75% de acurácia, porque três quartos das janelas são danificadas. A diferença é que B reconhece 103 das 180 janelas saudáveis, como mostram as matrizes de confusão, enquanto a referência não reconhece nenhuma.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="resultados-detalhe">
+<p class="kicker">Resultados do treinamento&nbsp;</p>
+<h2>Onde cada modelo erra</h2>
+<div class="row">
+<img class="fig rise" src="figuras/erros_registro.png" alt="Janelas classificadas incorretamente, de 60, em cada registro de teste, para os modelos A, B e C" style="width:810px;height:630px">
+<div class="col">
+<table class="rise d1">
+<tr><th>Acurácia por rodada</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>Rodada 1</td><td>51,7%</td><td><b>72,9%</b></td><td>71,7%</td></tr>
+<tr><td>Rodada 2</td><td>64,6%</td><td><b>75,8%</b></td><td>72,9%</td></tr>
+<tr><td>Rodada 3</td><td>74,2%</td><td>81,7%</td><td><b>82,9%</b></td></tr>
+</table>
+<div class="card rise d2">
+<p class="small"><b>B à frente de A nas três rodadas.</b> Dos 90 danos que B não detectou, 86 são de F1; em F1/SV3, os três modelos acertam as 60 janelas.</p>
+<p class="small"><b>Alarmes falsos de B</b> concentram-se nas saudáveis R1 e R3.</p>
+<p class="small"><b>Exploratório:</b> com só 3 características espectrais (frações em B2 e B3 e entropia), B chega a 82,9%.</p>
+</div>
+</div>
+</div>
+<aside>Detalhando os resultados: o modelo espectral superou o temporal nas três rodadas de teste, e o combinado só passou à frente na terceira. O gráfico mostra os erros em cada registro: os danos que o modelo B deixa passar estão quase todos em F1, enquanto F1 com severidade 3 é acertado por todos. Os alarmes falsos aparecem principalmente nas repetições saudáveis R1 e R3. Num teste exploratório, com apenas três características espectrais, o modelo B chegou a 82,9%, mas essas características foram escolhidas olhando os mesmos dados, então o resultado é só indicativo.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="interpretacao">
+<p class="kicker">Interpretação dos resultados</p>
+<h2>Cada domínio reconhece um tipo de dano</h2>
+<p>Janelas classificadas <b>corretamente</b> em cada grupo, de 180 janelas por grupo (registros de teste):</p>
+<table class="rise">
+<tr><th>Grupo</th><th>A · Tempo</th><th>B · Frequência</th><th>C · Combinado</th></tr>
+<tr><td><span class="saud">F0 · saudável</span></td><td>92</td><td style="background:#FBE9DA;font-weight:700">103</td><td>87</td></tr>
+<tr><td><span class="danif">F1 · danificada</span></td><td style="background:#FBE9DA;font-weight:700">121</td><td>94</td><td>103</td></tr>
+<tr><td><span class="danif">F2 · danificada</span></td><td>83</td><td style="background:#FBE9DA;font-weight:700">176</td><td style="background:#FBE9DA;font-weight:700">176</td></tr>
+<tr><td><span class="danif">F3 · danificada</span></td><td>161</td><td style="background:#FBE9DA;font-weight:700">180</td><td style="background:#FBE9DA;font-weight:700">180</td></tr>
+</table>
+<div class="row" style="gap:28px">
+<div class="card col rise d1">
+<h3>F2 e F3: frequência vence</h3>
+<p class="small">O RMS é parecido com o saudável, mas a potência se concentra em 335–600 Hz.</p>
+</div>
+<div class="card col rise d2">
+<h3>F1: tempo vence</h3>
+<p class="small">Nesse grupo, o dano aparece como aumento da intensidade (RMS).</p>
+</div>
+<div class="card col rise d3">
+<h3>C: combinar tem custo</h3>
+<p class="small">Acerta 9 danificadas a mais que B, mas erra 16 saudáveis a mais (87 × 103).</p>
+</div>
+</div>
+<aside>Esta tabela mostra quantas janelas cada modelo acertou em cada grupo, de 180 por grupo. Em F2 e F3, o modelo de frequência acerta quase tudo, 176 e 180, contra 83 e 161 do modelo de tempo: nesses danos a intensidade é parecida com a saudável, mas a potência muda de banda. Em F1, o modelo de tempo é o melhor, porque esse dano aumenta a intensidade da vibração. O combinado acerta nove danificadas a mais que o espectral, mas classifica errado dezesseis saudáveis a mais.</aside>
+</section>
+</div></div><div class="frame"><div class="slide"><section id="conclusoes" class="dark">
+<p class="kicker">Conclusões</p>
+<h2>A vibração revela o dano, e o espectro mostra onde</h2>
+<div class="col" style="gap:28px">
+<div class="card rise">
+<p>Uma hélice danificada <b>nem sempre vibra mais</b>: em F2 e F3, o dano muda a distribuição da potência entre as bandas, não a intensidade.</p>
+</div>
+<div class="card rise d1">
+<p>O <b>modelo espectral (B)</b> foi o melhor: 76,8% de acurácia contra 63,5% do temporal, à frente nas três rodadas.</p>
+</div>
+<div class="card rise d2">
+<p><b>Limitações:</b> apenas 12 registros, rotação dos motores desconhecida e tensão da bateria variando entre as condições.</p>
+</div>
+</div>
+<aside>Concluindo: uma hélice danificada nem sempre vibra mais. Em parte dos danos, o que muda é a distribuição da potência entre as frequências, e foi isso que deu vantagem ao modelo espectral, com 76,8% de acurácia contra 63,5% do temporal. Os resultados têm limitações: são só 12 registros, não sabemos a rotação dos motores e a tensão da bateria variou entre as condições. Obrigado!</aside>
+</section>
+</div></div>
+</body></html>

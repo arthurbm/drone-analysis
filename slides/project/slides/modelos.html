@@ -1,0 +1,25 @@
+<section id="modelos">
+<p class="kicker">Classificação</p>
+<h2>Três modelos, o mesmo algoritmo</h2>
+<table class="rise">
+<tr><th>Modelo</th><th>Características (por janela de 1 s)</th></tr>
+<tr><td><b>A · Tempo (7)</b></td><td>média, RMS, potência média, desvio padrão, pico absoluto, pico a pico, fator de crista</td></tr>
+<tr><td><b>B · Frequência (8)</b></td><td>frequência dominante, magnitude do pico, centroide, entropia, potência em B1, B2, B3 e B4</td></tr>
+<tr><td><b>C · Combinado (15)</b></td><td>as características de A e B juntas</td></tr>
+</table>
+<div class="row" style="gap:28px">
+<div class="card col rise d1">
+<h3>Regressão logística</h3>
+<p class="small">L2 com C = 1, solver lbfgs, 1 000 iterações, pesos balanceados entre as classes</p>
+</div>
+<div class="card col rise d2">
+<h3>Teste por registro</h3>
+<p class="small">3 rodadas: treino em 8 registros, teste em 4 novos (1 saudável + F1, F2 e F3)</p>
+</div>
+<div class="card col rise d3">
+<h3>Sem vazamento</h3>
+<p class="small">Padronização ajustada só no treino · classe positiva: <b>danificada</b></p>
+</div>
+</div>
+<aside>Para a classificação, usamos o mesmo algoritmo nos três modelos: regressão logística, que é simples e adequada para poucos registros. O modelo A recebe as sete características do tempo, o B as oito da frequência e o C as quinze juntas. O teste simula um ensaio novo: em cada uma de três rodadas, treinamos com oito registros e testamos com quatro que o modelo nunca viu. A padronização é ajustada só no treino, e a classe positiva é a hélice danificada.</aside>
+</section>

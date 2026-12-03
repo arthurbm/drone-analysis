@@ -1,0 +1,22 @@
+<section id="dados">
+<p class="kicker">Dados usados</p>
+<h2>DronePropB: ensaios em solo, 12 registros comparáveis</h2>
+<div class="row">
+<div class="col" style="flex:1.25">
+<ul style="display:flex;flex-direction:column;gap:18px;padding-left:36px;margin:0">
+<li>111 arquivos <b>.mat</b>: piezo (1 eixo, 10 kHz) e IMU (3 eixos, 1 kHz)</li>
+<li>Recorte: mesma velocidade e mesmo canal, <b>SP3 / C1</b></li>
+<li><span class="saud">3 saudáveis</span> (F0, repetições R1–R3) e <span class="danif">9 danificados</span> (falhas F1–F3 × severidades SV1–SV3)</li>
+<li>Sinal do piezo sem tratamento, 60 s por registro, em janelas de 1 s</li>
+<li>C1 escolhido porque os saudáveis de C1 e C2 são a mesma gravação (verificado por hash)</li>
+</ul>
+</div>
+<div class="grid2 col">
+<div class="card rise"><p class="num">12</p><p class="small">registros</p></div>
+<div class="card rise d1"><p class="num">720</p><p class="small">janelas: <span class="saud">180</span> / <span class="danif">540</span></p></div>
+<div class="card rise d2"><p class="num">10 kHz</p><p class="small">amostragem do piezo</p></div>
+<div class="card rise d3"><p class="num">1 s</p><p class="small">janela → Δf = 1 Hz</p></div>
+</div>
+</div>
+<aside>Usamos o DronePropB, com ensaios em solo. Cada arquivo traz um acelerômetro piezoelétrico a 10 kHz e a IMU do drone a 1 kHz. Para comparar de forma justa, fixamos a mesma velocidade e o mesmo canal, SP3 e C1: são 3 registros saudáveis e 9 danificados, com três tipos de falha em três severidades. Cada registro de 60 segundos foi cortado em janelas de 1 segundo, totalizando 720 janelas.</aside>
+</section>

@@ -1,0 +1,27 @@
+<section id="interpretacao">
+<p class="kicker">Interpretação dos resultados</p>
+<h2>Cada domínio reconhece um tipo de dano</h2>
+<p>Janelas classificadas <b>corretamente</b> em cada grupo, de 180 janelas por grupo (registros de teste):</p>
+<table class="rise">
+<tr><th>Grupo</th><th>A · Tempo</th><th>B · Frequência</th><th>C · Combinado</th></tr>
+<tr><td><span class="saud">F0 · saudável</span></td><td>92</td><td style="background:#FBE9DA;font-weight:700">103</td><td>87</td></tr>
+<tr><td><span class="danif">F1 · danificada</span></td><td style="background:#FBE9DA;font-weight:700">121</td><td>94</td><td>103</td></tr>
+<tr><td><span class="danif">F2 · danificada</span></td><td>83</td><td style="background:#FBE9DA;font-weight:700">176</td><td style="background:#FBE9DA;font-weight:700">176</td></tr>
+<tr><td><span class="danif">F3 · danificada</span></td><td>161</td><td style="background:#FBE9DA;font-weight:700">180</td><td style="background:#FBE9DA;font-weight:700">180</td></tr>
+</table>
+<div class="row" style="gap:28px">
+<div class="card col rise d1">
+<h3>F2 e F3: frequência vence</h3>
+<p class="small">O RMS é parecido com o saudável, mas a potência se concentra em 335–600 Hz.</p>
+</div>
+<div class="card col rise d2">
+<h3>F1: tempo vence</h3>
+<p class="small">Nesse grupo, o dano aparece como aumento da intensidade (RMS).</p>
+</div>
+<div class="card col rise d3">
+<h3>C: combinar tem custo</h3>
+<p class="small">Acerta 9 danificadas a mais que B, mas erra 16 saudáveis a mais (87 × 103).</p>
+</div>
+</div>
+<aside>Esta tabela mostra quantas janelas cada modelo acertou em cada grupo, de 180 por grupo. Em F2 e F3, o modelo de frequência acerta quase tudo, 176 e 180, contra 83 e 161 do modelo de tempo: nesses danos a intensidade é parecida com a saudável, mas a potência muda de banda. Em F1, o modelo de tempo é o melhor, porque esse dano aumenta a intensidade da vibração. O combinado acerta nove danificadas a mais que o espectral, mas classifica errado dezesseis saudáveis a mais.</aside>
+</section>
